@@ -1,14 +1,8 @@
 ﻿using KresleniObrazcu.Tridy;
-using System.Text;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace KresleniObrazcu
 {
@@ -27,79 +21,62 @@ namespace KresleniObrazcu
         private void Platno_MouseLeftButtonDown(
             object sender, MouseButtonEventArgs e)
         {
-            // Zjištění souřadnic kliknutí
+            // 1. Souřadnice kliknutí
             Point pozice = e.GetPosition(platno);
-
             double x = pozice.X;
             double y = pozice.Y;
 
-            // Výběr typu obrazce
-            int typ = cmbObrazec.SelectedIndex;
+            // 2. Tloušťka čáry
+            ComboBoxItem polozkaTloustka =
+                (ComboBoxItem)cmbTloustka.SelectedItem;
 
-            Obrazec obrazec;
+            double tloustka =
+                double.Parse(polozkaTloustka.Content.ToString()!);
 
-            switch (typ)
+            // 3. Barva výplně
+            Brush vypln;
+
+            switch (cmbVypln.SelectedIndex)
             {
                 case 0:
-                    obrazec = new Obdelnik();
+                    vypln = Brushes.LightBlue;
                     break;
-
                 case 1:
-                    obrazec = new Elipsa();
+                    vypln = Brushes.LightGreen;
                     break;
-
                 case 2:
-                    obrazec = new Trojuhelnik();
+                    vypln = Brushes.Yellow;
                     break;
+                case 3:
+                    vypln = Brushes.LightCoral;
+                    break;
+                default:
+                    vypln = Brushes.Transparent;
+                    break;
+            }
 
+            // 4. Vytvoření obrazce – vše se nastaví v konstruktoru
+            Obrazec obrazec;
+
+            switch (cmbObrazec.SelectedIndex)
+            {
+                case 0:
+                    obrazec = new Obdelnik(x, y, tloustka, vypln);
+                    break;
+                case 1:
+                    obrazec = new Elipsa(x, y, tloustka, vypln);
+                    break;
+                case 2:
+                    obrazec = new Trojuhelnik(x, y, tloustka, vypln);
+                    break;
                 default:
                     return;
             }
 
-            // Nastavení souřadnic
-            obrazec.X = x;
-            obrazec.Y = y;
-
-            // Nastavení tloušťky čáry
-            ComboBoxItem polozkaTloustka =
-                (ComboBoxItem)cmbTloustka.SelectedItem;
-
-            obrazec.TloustkaCary =
-                double.Parse(polozkaTloustka.Content.ToString()!);
-
-            // Nastavení barvy výplně
-            int barva = cmbVypln.SelectedIndex;
-
-            switch (barva)
-            {
-                case 0:
-                    obrazec.Vypln = Brushes.LightBlue;
-                    break;
-
-                case 1:
-                    obrazec.Vypln = Brushes.LightGreen;
-                    break;
-
-                case 2:
-                    obrazec.Vypln = Brushes.Yellow;
-                    break;
-
-                case 3:
-                    obrazec.Vypln = Brushes.LightCoral;
-                    break;
-
-                default:
-                    obrazec.Vypln = Brushes.Transparent;
-                    break;
-            }
-
-            // Vykreslení obrazce
+            // 5. Vykreslení, uložení a výpis
             obrazec.Vykresli(platno);
-
-            // Uložení objektu do kolekce
             obrazce.Add(obrazec);
 
-            // Výpis do seznamu
             lstObrazce.Items.Add(
                 $"{obrazec.GetType().Name} " +
                 $"X: {x:F0}, Y: {y:F0}, " +
