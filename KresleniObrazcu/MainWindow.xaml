@@ -39,6 +39,7 @@
                 <ComboBoxItem Content="Obdélník"/>
                 <ComboBoxItem Content="Elipsa"/>
                 <ComboBoxItem Content="Trojúhelník"/>
+                <ComboBoxItem Content="Kruh"/>
 
             </ComboBox>
 
@@ -90,6 +91,7 @@
 
             <Canvas x:Name="platno"
                     Background="White"
+                    ClipToBounds="True"
                     MouseLeftButtonDown="Platno_MouseLeftButtonDown"/>
 
         </Border>

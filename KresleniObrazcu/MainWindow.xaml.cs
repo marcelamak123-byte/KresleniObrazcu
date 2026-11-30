@@ -33,7 +33,12 @@ namespace KresleniObrazcu
             double tloustka =
                 double.Parse(polozkaTloustka.Content.ToString()!);
 
-            // 3. Barva výplně
+            // 3. Barva výplně + její název pro výpis
+            ComboBoxItem polozkaVypln =
+                (ComboBoxItem)cmbVypln.SelectedItem;
+
+            string nazevBarvy = polozkaVypln.Content.ToString()!;
+
             Brush vypln;
 
             switch (cmbVypln.SelectedIndex)
@@ -69,6 +74,9 @@ namespace KresleniObrazcu
                 case 2:
                     obrazec = new Trojuhelnik(x, y, tloustka, vypln);
                     break;
+                case 3:
+                    obrazec = new Kruh(x, y, tloustka, vypln);
+                    break;
                 default:
                     return;
             }
@@ -80,7 +88,8 @@ namespace KresleniObrazcu
             lstObrazce.Items.Add(
                 $"{obrazec.GetType().Name} " +
                 $"X: {x:F0}, Y: {y:F0}, " +
-                $"čára: {obrazec.TloustkaCary}");
+                $"čára: {obrazec.TloustkaCary}, " +
+                $"výplň: {nazevBarvy}");
         }
 
         private void BtnSmazat_Click(
